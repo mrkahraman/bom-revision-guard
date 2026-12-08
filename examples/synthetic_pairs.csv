@@ -1,0 +1,9 @@
+id,bom_name,bom_code,bom_rev,bom_diameter,bom_unit,offer_name,offer_code,offer_rev,offer_diameter,offer_unit
+DEMO-01,shaft coupling 200 steel,COUP-200,B,20,ea,shaft coupling 200 steel,COUP-200,B,20,ea
+DEMO-02,shaft coupling 200 steel,COUP-200,B,20,ea,shaft coupling 200 steel,COUP-200,A,20,ea
+DEMO-03,shaft coupling 200 steel,COUP-200,B,20,ea,shaft coupling 200 steel,,B,22,ea
+DEMO-04,shaft coupling 200 steel,COUP-200,B,20,ea,shaft coupling 200 steel,,B,20,
+DEMO-05,steel pump flange series 500,,C,50,ea,STEEL PUMP FLANGE SERIES 500,,C,50,ea
+DEMO-06,steel pump flange series 500,,C,50,ea,pump flange ser. 500 steel,,C,50,ea
+DEMO-07,pressure pipe elbow,PIPE-20,A,20,ea,pressure pipe elbow,PIPE-21,A,20,ea
+DEMO-08,pressure pipe elbow,PIPE-20,A,20,ea,pressure pipe elbow,,A,20,ea
