@@ -33,10 +33,18 @@ Every result sets `human_approval_required: true`, and the CLI reports `purchase
 
 ## Limitations and future work
 
-A string comparison is not dimensional analysis: `20` and `20.0` differ; `ea` and `EA` differ; units are not converted. Description normalization is English/ASCII-oriented and lacks Unicode, material-grade, standard, manufacturer, and tolerancing semantics. A matching code can still require certificate or manufacturer verification. Dataset families share synthetic patterns, and there is no evidence of buyer time savings, customer demand, or production fitness.
+In default `legacy-text` mode, string comparisons can reject different representations of the same nominal value (`20` versus `20.0`). Optional `explicit-length` and `explicit-tolerance` modes convert only declared length units (`mm`, `cm`, `m`). Quantity/order units such as `ea` and `EA` are not converted. Description normalization is English/ASCII-oriented and lacks Unicode, material-grade, standard, manufacturer, and tolerancing semantics. A matching code can still require certificate or manufacturer verification. Dataset families share synthetic patterns, and there is no evidence of buyer time savings, customer demand, or production fitness.
 
 Before any industrial pilot, obtain authorized source BOMs and offers, record independent expert corrections and final decisions, and assess critical false recommendations and active review time separately from supplier waiting time. An optional AI matcher would need an independent comparison against this rule baseline—not just plausible-looking output.
 
 ## Engineering lesson
 
 A more complex AI model is not necessarily a better solution. Keep verifiable constraints, report unknowns, preserve the human decision boundary, and distinguish real evidence from synthetic demonstrations. AI-assisted prototyping informed this work; the code and its tests are offered for independent scrutiny, not as a claimed industrial certification.
+
+## BOM-02 update: explicit nominal lengths (v0.3 experiment)
+
+The optional `explicit-length` path requires physical length units (`mm`, `cm`, or `m`) in new, separate columns and uses exact `Decimal` conversion into millimetres. This does not change the default legacy text behavior or the R01 historical results. It does **not** implement tolerances, supplier certification, or automatic acceptance; malformed or unknown unit information is held for review. See [BOM-02 research decision](BOM02_UNITS_EXPERIMENT.md).
+
+## Experimental continuation (BOM-03, v0.4)
+
+[Nominal diameter and tolerance-interval specification screening](BOM03_TOLERANCE_EXPERIMENT.md) adds an opt-in comparison of stated supplier and BOM size ranges. This tests explicit requirements and preserves human review; it does not prove a measured part conforms. Historical R01 A/B metrics above are unrelated to the new tolerance sample and are not recalculated here.

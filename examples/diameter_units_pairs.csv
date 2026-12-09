@@ -1,0 +1,14 @@
+id,bom_name,bom_code,bom_rev,bom_diameter,bom_unit,offer_name,offer_code,offer_rev,offer_diameter,offer_unit,bom_diameter_unit,offer_diameter_unit
+DIM-01,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20.0,ea,mm,mm
+DIM-02,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,0.020,ea,mm,m
+DIM-03,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,2,ea,mm,cm
+DIM-04,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,22,ea,mm,mm
+DIM-05,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,cm
+DIM-06,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,0.020,box,mm,m
+DIM-07,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,
+DIM-08,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,inch
+DIM-09,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20 mm,ea,mm,mm
+DIM-10,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm
+DIM-11,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,,B,0.020,ea,mm,m
+DIM-12,shaft coupling steel,COUP-200,B,20,ea,alternative shaft part,COUP-200,B,0.020,ea,mm,m
+DIM-13,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,A,20,ea,mm,mm

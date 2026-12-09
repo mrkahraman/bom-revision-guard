@@ -1,0 +1,23 @@
+id,bom_name,bom_code,bom_rev,bom_diameter,bom_unit,offer_name,offer_code,offer_rev,offer_diameter,offer_unit,bom_diameter_unit,offer_diameter_unit,bom_lower_deviation,bom_upper_deviation,offer_lower_deviation,offer_upper_deviation
+TOL-01,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.10,+0.10
+TOL-02,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.05,+0.05
+TOL-03,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.01,+0.02
+TOL-04,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,0.020,ea,mm,m,-0.10,+0.10,-0.00005,+0.00005
+TOL-05,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,2,ea,mm,cm,-0.10,+0.10,-0.005,+0.005
+TOL-06,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.10,+0.10
+TOL-07,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.20,+0.20
+TOL-08,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.11,+0.01
+TOL-09,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.02,+0.101
+TOL-10,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,+0.05,+0.20
+TOL-11,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,+0.20,+0.25
+TOL-12,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.10,
+TOL-13,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,,+0.10,-0.10,+0.10
+TOL-14,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,+0.02,-0.01
+TOL-15,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20.05,ea,mm,mm,-0.10,+0.10,-0.05,0
+TOL-16,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,,B,20,ea,mm,mm,-0.10,+0.10,-0.10,+0.10
+TOL-17,shaft coupling steel,COUP-200,B,20,ea,different coupling,,B,20,ea,mm,mm,-0.10,+0.10,-0.10,+0.10
+TOL-18,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,inch,-0.10,+0.10,-0.10,+0.10
+TOL-19,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,ea,mm,mm,-0.10,+0.10,-0.10,NaN
+TOL-20,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,B,20,box,mm,mm,-0.10,+0.10,-0.10,+0.10
+TOL-21,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-200,A,20,ea,mm,mm,-0.10,+0.10,-0.10,+0.10
+TOL-22,shaft coupling steel,COUP-200,B,20,ea,shaft coupling steel,COUP-201,B,20,ea,mm,mm,-0.10,+0.10,-0.10,+0.10

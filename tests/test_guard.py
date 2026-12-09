@@ -152,5 +152,91 @@ class CsvTests(unittest.TestCase):
             self.assertNotIn(token, content)
 
 
+
+
+class CodePolicyTests(unittest.TestCase):
+    def test_existing_default_remains_description_fallback(self):
+        r = decision(row(offer_code=""))
+        self.assertEqual(r["status"], "MATCH_CANDIDATE")
+        self.assertEqual(r["reason_codes"], ["NORMALIZED_DESCRIPTION_MATCH"])
+
+    def test_strict_missing_offer_code_goes_to_review(self):
+        r = decision(row(offer_code=""), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "REVIEW")
+        self.assertEqual(r["reason_codes"], ["PART_CODE_MISSING"])
+        self.assertTrue(r["human_approval_required"])
+
+    def test_strict_missing_bom_code_goes_to_review(self):
+        r = decision(row(bom_code=""), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "REVIEW")
+        self.assertIn("PART_CODE_MISSING", r["reason_codes"])
+
+    def test_strict_both_codes_missing_goes_to_review(self):
+        r = decision(row(bom_code="", offer_code=""), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "REVIEW")
+
+    def test_strict_missing_code_and_conflicting_description_reports_both(self):
+        r = decision(row(offer_code="", offer_name="a different part"),
+                     code_policy="require-both-codes")
+        self.assertEqual(r["status"], "REVIEW")
+        self.assertEqual(r["reason_codes"], ["PART_CODE_MISSING", "DESCRIPTION_NOT_EXACT"])
+
+    def test_strict_missing_description_still_holds(self):
+        r = decision(row(offer_code="", offer_name=""), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "HOLD")
+        self.assertEqual(r["reason_codes"], ["DESCRIPTION_MISSING_OR_UNSUPPORTED"])
+
+    def test_strict_missing_revision_takes_precedence(self):
+        r = decision(row(offer_code="", offer_rev=""), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "HOLD")
+        self.assertEqual(r["reason_codes"], ["REV_MISSING"])
+
+    def test_strict_dimension_mismatch_takes_precedence(self):
+        r = decision(row(offer_code="", offer_diameter="22"), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "REJECT")
+        self.assertEqual(r["reason_codes"], ["DIAMETER_MISMATCH"])
+
+    def test_strict_complete_code_match_is_candidate(self):
+        r = decision(row(), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "MATCH_CANDIDATE")
+
+    def test_strict_code_conflict_still_rejects(self):
+        r = decision(row(offer_code="BRG-101"), code_policy="require-both-codes")
+        self.assertEqual(r["status"], "REJECT")
+
+    def test_strict_demo_counts(self):
+        report = inspect_csv(DEMO, code_policy="require-both-codes")
+        self.assertEqual(report["code_policy"], "require-both-codes")
+        self.assertEqual(report["counts"], {"MATCH_CANDIDATE": 1, "REJECT": 3, "HOLD": 1, "REVIEW": 3})
+        self.assertFalse(report["purchase_authorized"])
+        self.assertTrue(all(x["human_approval_required"] for x in report["results"]))
+
+    def test_default_report_declares_policy(self):
+        report = inspect_csv(DEMO)
+        self.assertEqual(report["code_policy"], "description-fallback")
+        self.assertEqual(report["counts"]["MATCH_CANDIDATE"], 3)
+
+    def test_invalid_policy_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported code policy"):
+            decision(row(), code_policy="allow-all")
+        with self.assertRaisesRegex(ValueError, "Unsupported code policy"):
+            inspect_csv(DEMO, code_policy="allow-all")
+
+    def test_cli_policy_argument(self):
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "bom_revision_guard.py"),
+             "--input", str(DEMO), "--code-policy", "require-both-codes"],
+            cwd=ROOT, capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["counts"]["MATCH_CANDIDATE"], 1)
+        self.assertEqual(report["code_policy"], "require-both-codes")
+
+    def test_strict_output_contains_no_raw_descriptions(self):
+        report = inspect_csv(DEMO, code_policy="require-both-codes")
+        self.assertNotIn("shaft coupling", json.dumps(report))
+        self.assertFalse(report["purchase_authorized"])
+
 if __name__ == "__main__":
     unittest.main()

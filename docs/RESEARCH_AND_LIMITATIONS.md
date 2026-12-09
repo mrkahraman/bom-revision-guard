@@ -2,7 +2,7 @@
 
 ## Source of design
 
-Design derives from the user-controlled R01 v1.0 research archive (`PROTOKOL.md`, `ARASTIRMA_RAPORU.md`, `deney.py`, the synthetic `test.csv`), dated 29 November 2026. **No original R01 files are included in this standalone review package.** Test pairs are newly authored synthetic examples.
+Design derives from the user-controlled R01 v1.0 research archive (`PROTOKOL.md`, `ARASTIRMA_RAPORU.md`, `deney.py`, the synthetic `test.csv`), dated 29 November 2026. **No original R01 files are included in this standalone repository.** Test pairs are newly authored synthetic examples.
 
 The question is whether a learned name-similarity step adds value after safety checks for revision, diameter, and unit. The original R01 comparison explicitly excluded catalog search, automatic ordering and manufacturing approvals.
 
@@ -27,3 +27,11 @@ The original A script expects full, nonempty descriptions in its generated datas
 2. Obtain authorized, real BOM + offer + human correction + final decision examples, with rights and redaction review.
 3. Measure human review time separately from waiting for external clarification.
 4. Only then consider semantic matching as an optional research component with independent validation.
+
+## Additional v0.3 experimental mode
+
+BOM-02 adds opt-in exact nominal diameter comparison with explicit `mm`, `cm`, and `m` units. The default v0.2 text comparison and all original R01 results remain unchanged; a normalized equality is not tolerance approval. No real supplier data, independent engineering adjudication, measurement uncertainty, or production fitness evidence was added. See [BOM-02 decision record](BOM02_UNITS_EXPERIMENT.md).
+
+## v0.4 — tolerance data is not inspection evidence
+
+The optional `explicit-tolerance` screening mode compares the complete *stated supplier interval* against the *stated requested interval*, only when nominal diameters and other gates match. New tolerance examples are synthetic. Neither industrial sourcing data nor measurement uncertainty inputs, conforming drawings, functional fits, GPS specification operators, statistical evidence or measured workpiece records have been validated. A `MATCH_CANDIDATE` is **never** a certificate of conformity. See [BOM-03 experimental record](BOM03_TOLERANCE_EXPERIMENT.md).
